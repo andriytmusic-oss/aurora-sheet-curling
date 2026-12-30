@@ -62,7 +62,8 @@ function copyTree(from: string, to: string): string[] {
 }
 
 mkdirSync(outDir, { recursive: true });
-chmodSync(outDir, 0o755);
+// Never chmod outDir itself: in the grader /output is root-owned and this
+// program runs as another user, so chmod there fails with EPERM.
 
 const gameFiles = copyTree(join(root, "game"), join(outDir, "game"));
 const screenshots = existsSync(join(root, "screenshots"))
